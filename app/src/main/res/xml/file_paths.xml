@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    res/xml/file_paths.xml
+    ─────────────────────────────────────────────────────────
+    Tells FileProvider which folders it is allowed to share.
+
+    <cache-path> → maps to Context.getCacheDir()
+    path="images/" → only the "images" subfolder inside cache
+    name="job_images" → alias used in the generated content:// URI
+-->
+<paths>
+    <cache-path
+        name="job_images"
+        path="images/" />
+</paths>

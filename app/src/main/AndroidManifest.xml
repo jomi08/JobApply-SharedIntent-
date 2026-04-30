@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    AndroidManifest.xml
+    ─────────────────────────────────────────────────────────
+    Registers every Activity and the FileProvider.
+    If an Activity is not listed here, Android will crash
+    with ActivityNotFoundException when you try to open it.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.example.jobapply">
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="JobApply"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.JobApply">
+
+        <!-- ══════════════════════════════════════════════
+             SCREEN 1 — MainActivity
+             The launch screen (name, phone, email input)
+             exported="true" + MAIN/LAUNCHER = app icon entry point
+             ══════════════════════════════════════════════ -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- ══════════════════════════════════════════════
+             SCREEN 2 — WriteMessageActivity
+             Where user writes the role + cover letter.
+             exported="false" = only our app can open this.
+             ══════════════════════════════════════════════ -->
+        <activity
+            android:name=".WriteMessageActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- ══════════════════════════════════════════════
+             SCREEN 3 — ShareActivity
+             Shows preview + share buttons.
+             exported="false" = only our app can open this.
+             ══════════════════════════════════════════════ -->
+        <activity
+            android:name=".ShareActivity"
+            android:exported="false" />
+
+        <!-- ══════════════════════════════════════════════
+             FILE PROVIDER
+             Needed to share image files with other apps.
+
+             WHY:
+               Android 7.0+ blocks raw file:// URIs between apps.
+               FileProvider wraps our PNG path into a content:// URI
+               and grants the receiving app temporary read access.
+
+             RULES — must follow exactly:
+               exported            = false  (security requirement)
+               grantUriPermissions = true   (enables the temp access)
+               authorities         = unique string — we use package + ".fileprovider"
+
+             The meta-data tag points to res/xml/file_paths.xml
+             which tells FileProvider which folders it can expose.
+             ══════════════════════════════════════════════ -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="com.example.jobapply.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+
+        </provider>
+
+    </application>
+
+</manifest>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    res/values/themes.xml
+    ─────────────────────────────────────────────────────────
+    App-wide theme. We extend MaterialComponents so that
+    widgets like MaterialButton and TextInputLayout work.
+
+    NoActionBar removes the default grey top bar —
+    we draw our own header labels in each layout instead.
+-->
+<resources>
+
+    <style name="Theme.JobApply" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+
+        <!-- Brand blue used for FAB, buttons, field outlines -->
+        <item name="colorPrimary">#2563EB</item>
+        <item name="colorPrimaryVariant">#1D4ED8</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+
+        <!-- Light background everywhere -->
+        <item name="android:windowBackground">#F8FAFC</item>
+
+        <!-- Status bar matches the light background -->
+        <item name="android:statusBarColor">#F8FAFC</item>
+
+        <!--
+            windowLightStatusBar = true makes the status bar icons
+            appear dark (so they're visible on a light background).
+            Without this the icons are white and invisible.
+        -->
+        <item name="android:windowLightStatusBar">true</item>
+
+    </style>
+
+</resources>

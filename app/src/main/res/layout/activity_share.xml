@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SCREEN 3 layout — IDs used in ShareActivity.kt: tvPreview, btnShareText, btnShareImage -->
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F8FAFC"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="24dp"
+        android:paddingBottom="48dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="JobApply"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:textColor="#2563EB"
+            android:layout_marginTop="52dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Ready to Share"
+            android:textSize="30sp"
+            android:textStyle="bold"
+            android:textColor="#1E293B"
+            android:layout_marginBottom="6dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Review your message then choose how to send it"
+            android:textSize="14sp"
+            android:textColor="#64748B"
+            android:layout_marginBottom="28dp" />
+
+        <!-- Preview label -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="PREVIEW"
+            android:textSize="11sp"
+            android:letterSpacing="0.12"
+            android:textColor="#94A3B8"
+            android:layout_marginBottom="8dp" />
+
+        <!-- Preview card — tvPreview filled by ShareActivity.kt -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardBackgroundColor="#FFFFFF"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="3dp"
+            android:layout_marginBottom="32dp">
+
+            <TextView
+                android:id="@+id/tvPreview"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="20dp"
+                android:textColor="#374151"
+                android:textSize="14sp"
+                android:lineSpacingExtra="5dp"
+                android:maxLines="10"
+                android:ellipsize="end"
+                android:text="Loading..." />
+
+        </androidx.cardview.widget.CardView>
+
+        <!-- Share options label -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="SHARE AS"
+            android:textSize="11sp"
+            android:letterSpacing="0.12"
+            android:textColor="#94A3B8"
+            android:layout_marginBottom="12dp" />
+
+        <!--
+            btnShareText — triggers Intent ACTION_SEND with type "text/plain"
+            Android lists Gmail, WhatsApp, Slack, Telegram, etc.
+        -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnShareText"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="Share as Text"
+            android:textColor="#FFFFFF"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            app:backgroundTint="#2563EB"
+            app:cornerRadius="14dp"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Gmail · WhatsApp · Slack · Telegram"
+            android:textColor="#94A3B8"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:layout_marginBottom="20dp" />
+
+        <!--
+            btnShareImage — draws PNG card → FileProvider URI → ACTION_SEND image/png
+            Android lists WhatsApp, Instagram, LinkedIn, etc.
+        -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnShareImage"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="Share as Image Card"
+            android:textColor="#2563EB"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            app:backgroundTint="#EFF6FF"
+            app:strokeColor="#2563EB"
+            app:strokeWidth="1dp"
+            app:cornerRadius="14dp"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="LinkedIn · Instagram · WhatsApp Status"
+            android:textColor="#94A3B8"
+            android:textSize="12sp"
+            android:gravity="center" />
+
+    </LinearLayout>
+</ScrollView>
